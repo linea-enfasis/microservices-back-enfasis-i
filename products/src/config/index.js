@@ -1,17 +1,12 @@
-require('dotenv').config({ quiet: true });
+require('dotenv').config();
 
-const config = {
-    PORT: process.env.PORT || 8002,
-    DB_URL: process.env.DB_URL
-};
-
-config.requireVars = (...names) => {
-    const missing = names.filter((name) => !config[name]);
-
-    if (missing.length) {
-        console.error(`Missing required env vars: ${missing.join(', ')}`);
-        process.exit(1);
+module.exports = {
+    PORT: process.env.PORT || 8000,
+    DB_URL: process.env.DB_URL,
+    APP_SECRET: process.env.APP_SECRET,
+    requireVars: (name) => {
+        if (!process.env[name]) {
+            throw new Error(`Environment variable ${name} is required`);
+        }
     }
-}
-
-module.exports = config;
+};
