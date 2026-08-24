@@ -1,5 +1,6 @@
 const ProductsService = require('../services/products-service');
 const UserAuth = require('./middlewares/auth');
+const crypto = require('crypto');
 
 module.exports = (app) => {
 
