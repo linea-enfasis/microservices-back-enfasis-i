@@ -1,0 +1,26 @@
+services:
+  shopping:
+    container_name: c-shopping
+    build: .
+    ports:
+      - "8003:8003"
+    environment:
+      PORT: 8003
+      DB_URL: mongodb://shopping-db:27017/shopping
+      JWT_SECRET: un-secreto-bien-largo-y-dificil-de-adivinar-123
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - shopping-db
+
+  shopping-db:
+    container_name: c-shopping-db
+    image: mongo:7
+    ports:
+      - "27019:27017"
+    volumes:
+      - shopping-data:/data/db
+
+volumes:
+  shopping-data:
