@@ -1,10 +1,15 @@
 const { APIError, STATUS_CODES } = require('./app-errors');
 
 module.exports = (err, req, res, next) => {
-    if (err instanceof APIError) {
-        return res.status(err.statusCode).json({ message: err.message });
-    }
+    const statusCode = err.statusCode || (STATUS_CODES && STATUS_CODES.INTERNAL_ERROR) || 500;
+    const message = err.message || 'Internal server error';
 
-    console.error(err);
-    return res.status(STATUS_CODES.INTERNAL_ERROR).json({ message: 'Internal server error' });
+    console.error(`\x1b[31m[ERROR ${statusCode}]:\x1b[0m`, err);
+
+    return res.status(statusCode).json({
+        error: true,
+        statusCode,
+        message
+    });
 };
+

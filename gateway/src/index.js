@@ -4,6 +4,12 @@ const { CUSTOMERS_BASE_URL, PRODUCTS_BASE_URL, SHOPPING_BASE_URL } = require('./
 
 module.exports = (app) => {
     app.use('/customer', proxy(CUSTOMERS_BASE_URL));
-    app.use('/product', proxy(PRODUCTS_BASE_URL));
+    
+    app.use('/products', proxy(PRODUCTS_BASE_URL, {
+        proxyReqPathResolver: (req) => {
+            return req.originalUrl;
+        }
+    }));
+
     app.use('/shopping', proxy(SHOPPING_BASE_URL));
-}
+};
