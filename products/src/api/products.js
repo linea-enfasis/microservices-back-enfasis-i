@@ -4,7 +4,6 @@ const UserAuth = require('./middlewares/auth');
 module.exports = (app) => {
     const service = new ProductsService();
 
-    // POST: Crear producto (soporta /create, /product/create, /products/create, /products/product/create)
     app.post(['/create', '/product/create', '/products/create', '/products/product/create'], async (req, res, next) => {
         try {
             const { name, desc, description, type, category, unit, price, available, suplier, banner, size } = req.body;
@@ -28,7 +27,6 @@ module.exports = (app) => {
         }
     });
 
-    // GET: Obtener productos por categoría
     app.get(['/category/:type', '/products/category/:type'], async (req, res, next) => {
         const type = req.params.type;
         try {
@@ -52,7 +50,7 @@ module.exports = (app) => {
         }
     });
 
-    // GET: Obtener todos los productos
+    
     app.get(['/', '/products'], async (req, res, next) => {
         try {
             const result = await service.GetProducts();
@@ -63,7 +61,7 @@ module.exports = (app) => {
         }
     });
 
-    // GET: Obtener producto por ID (al final para evitar colisión con otras rutas GET)
+   
     app.get(['/:id', '/products/:id'], async (req, res, next) => {
         const productId = req.params.id;
         try {
