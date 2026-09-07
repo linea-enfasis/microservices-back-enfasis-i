@@ -1,0 +1,79 @@
+version: '3'
+
+services:
+  products-db:
+    image: mongo:7
+    container_name: c-products-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - products-data:/data/db
+
+  products:
+    build: ./products
+    container_name: c-products
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+      - DB_URL=mongodb://c-products-db:27017/products
+    depends_on:
+      - products-db
+
+  customers-db:
+    image: mongo:7
+    container_name: c-customers-db
+    ports:
+      - "27018:27017"
+    volumes:
+      - customers-data:/data/db
+
+  customers:
+    build: ./customers
+    container_name: c-customers
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+      - DB_URL=mongodb://c-customers-db:27017/customers
+    depends_on:
+      - customers-db
+
+  shopping-db:
+    image: mongo:7
+    container_name: c-shopping-db
+    ports:
+      - "27019:27017"
+    volumes:
+      - shopping-data:/data/db
+
+  shopping:
+    build: ./shopping
+    container_name: c-shopping
+    ports:
+      - "8003:8003"
+    environment:
+      - PORT=8003
+      - DB_URL=mongodb://c-shopping-db:27017/shopping
+    depends_on:
+      - shopping-db
+
+  gateway:
+    build: ./gateway
+    container_name: c-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - PRODUCTS_BASE_URL=http://c-products:8002
+      - CUSTOMERS_BASE_URL=http://c-customers:8001
+      - SHOPPING_BASE_URL=http://c-shopping:8003
+    depends_on:
+      - products
+      - customers
+      - shopping
+
+volumes:
+  products-data:
+  customers-data:
+  shopping-data:

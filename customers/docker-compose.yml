@@ -1,0 +1,23 @@
+version: '3'
+services:
+  customers-db:
+    image: mongo:7
+    container_name: c-customers-db
+    ports:
+      - "27018:27017"
+    volumes:
+      - customers-data:/data/db
+
+  customers:
+    build: .
+    container_name: c-customers
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+      - DB_URL=mongodb://c-customers-db:27017/customers
+    depends_on:
+      - customers-db
+
+volumes:
+  customers-data:

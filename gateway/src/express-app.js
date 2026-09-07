@@ -11,7 +11,7 @@ module.exports = async (app) => {
         res.json({ message: 'API Gateway is running!' });
     });
 
-    app.use('/customer', proxy(CUSTOMERS_BASE_URL));
+    app.use(['/customer', '/customers'], proxy(CUSTOMERS_BASE_URL));
     
     app.use('/products', proxy(PRODUCTS_BASE_URL, {
         proxyReqPathResolver: (req) => {

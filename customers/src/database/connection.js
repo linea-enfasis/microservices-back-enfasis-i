@@ -6,7 +6,8 @@ const { DB_URL } = require('../config');
 
 module.exports = async () => {
     try {
-        await mongoose.connect(DB_URL);
+        const mongoUrl = DB_URL || process.env.DB_URL || 'mongodb://c-customers-db:27017/customers';
+        await mongoose.connect(mongoUrl);
         console.log('Database connected');
     } catch (error) {
         console.log('Error ============');

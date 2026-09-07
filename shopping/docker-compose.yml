@@ -1,0 +1,23 @@
+version: '3'
+services:
+  shopping-db:
+    image: mongo:7
+    container_name: c-shopping-db
+    ports:
+      - "27019:27017"
+    volumes:
+      - shopping-data:/data/db
+
+  shopping:
+    build: .
+    container_name: c-shopping
+    ports:
+      - "8003:8003"
+    environment:
+      - PORT=8003
+      - MONGODB_URI=mongodb://c-shopping-db:27017/shopping
+    depends_on:
+      - shopping-db
+
+volumes:
+  shopping-data:

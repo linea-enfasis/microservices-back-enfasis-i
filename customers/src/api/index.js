@@ -1,3 +1,3 @@
 module.exports = {
-    customer: require('./customer')
+    customer: require('./customers')
 };
